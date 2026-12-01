@@ -16,6 +16,10 @@
   <img src="https://img.shields.io/badge/macOS%20·%20Windows%20·%20Linux-0b0b0d" alt="Systèmes">
 </p>
 
+<p align="center">
+  <img src="docs/demo.gif" width="480" alt="La mascotte dessinée pixel par pixel, animée, puis recolorée dans plusieurs palettes">
+</p>
+
 ---
 
 ## Télécharger
@@ -45,6 +49,10 @@ L'app n'est pas signée par Apple ni par Microsoft (c'est payant), donc le syst�
 
 <p align="center">
   <img src="docs/capture.png" alt="L'interface de PixelShell : une image d'une planche de sprites, avec une zone sélectionnée en train d'être déplacée">
+</p>
+
+<p align="center">
+  <img src="docs/palettes.png" alt="La mascotte dans neuf des palettes fournies">
 </p>
 
 ## Ce qu'elle sait faire
@@ -108,6 +116,7 @@ La même architecture que Crunch Crab :
 | `app.py` | L'interface ([PySide6 / Qt](https://doc.qt.io/qtforpython-6/)) : la toile, la barre d'état, la fenêtre, l'historique. |
 | `theme.py` | La direction artistique, partagée avec Crunch Crab : couleurs, dégradé, polices, feuille de style et icônes. |
 | `composants.py` | Les éléments du panneau : curseurs en bargraphe, interrupteurs, sections, boîte à outils, nuancier, images de l'animation. |
+| `outils/` | `icones.py` dessine l'icône, `demo.py` fabrique les images de cette page (avec le moteur de l'app). |
 | `pixelshell.spec` | La recette [PyInstaller](https://pyinstaller.org) pour fabriquer l'app. |
 | `.github/workflows/` | GitHub construit et teste l'app sur les 3 systèmes à chaque mise à jour, puis publie les versions. |
 

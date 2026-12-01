@@ -1820,9 +1820,13 @@ def auto_test(dossier):
     os.environ["PIXELSHELL_TEST"] = "1"
     os.makedirs(dossier, exist_ok=True)
     journal = open(os.path.join(dossier, "resultat.txt"), "w", encoding="utf-8")
+    # La console Windows est en cp1252 : sans ça, la moindre flèche « → » fait planter le test
+    if sys.stdout is not None and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     def noter(m):
-        print(m, flush=True)
+        if sys.stdout is not None:
+            print(m, flush=True)
         journal.write(m + "\n")
         journal.flush()
 
